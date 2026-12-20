@@ -1,18 +1,95 @@
-# 小禾宠物店 · 电商客服系统
+# 电商智能客服系统
 
-面向电商店铺「小禾宠物店」的客服系统：客户通过 PC / H5 咨询，AI 客服「小禾」与人工坐席协同处理订单、物流、售后和商品咨询。
+面向电商店铺的智能客服系统：客户通过 PC / H5 发起咨询，AI 客服与人工坐席协同处理订单、物流、售后和商品咨询。
 
-- 客户侧（PC 三栏 / H5 单栏）：`web/`（React + TypeScript + Vite）
-- 坐席工作台：`workbench/`（React + TypeScript + Vite）
-- 后端服务：`backend/`（FastAPI + SQLAlchemy + LangGraph + Redis + WebSocket）
-- MCP 工具集：`mcp-server/`（Python MCP SDK + Streamable HTTP，封装商品/订单/物流/优惠券/售后/知识检索）
-- 数据库：PostgreSQL 16 + pgvector；缓存/队列/广播：Redis
+## 核心特性
 
-设计决议记录见 `CONTEXT.md` 与 `docs/adr/`。
+- **AI 对话与工具调用**：基于 LangGraph 编排 `agent ↔ tools` 循环，经 MCP 工具完成商品检索、订单/物流查询、领券、售后申请与知识库检索。
+- **结构化卡片**：商品、商品列表、订单、物流、优惠券、售后进度等卡片随回复推送，支持领券、确认换货等交互。
+- **写操作确认**：提交售后、领取优惠券等写操作先返回待确认卡片，客户确认后才真正执行。
+- **人机协同**：支持转人工申请、排队位次实时更新、坐席工作台接入、AI 交接摘要，以及结束会话后回落 AI 接待。
+- **响应式界面**：客户侧适配 PC 三栏与 H5 单栏，坐席侧提供独立工作台。
+- **离线可运行**：未配置模型密钥时自动回退规则假模型与哈希向量，可完整跑通全部流程。
+- **可观测性**：可选接入 Langfuse，追踪每轮对话的模型调用与工具调用。
 
-## 快速启动
+## 技术栈
 
-### 方式一：docker-compose 一键启动全栈
+| 模块 | 技术 |
+| --- | --- |
+| 客户侧 `web/` | React + TypeScript + Vite |
+| 坐席工作台 `workbench/` | React + TypeScript + Vite |
+| 后端服务 `backend/` | FastAPI + SQLAlchemy + LangGraph + Redis + WebSocket |
+| MCP 工具服务 `mcp-server/` | Python MCP SDK + Streamable HTTP |
+| 存储与缓存 | PostgreSQL 16 + pgvector、Redis |
+
+## 界面截图
+
+**客户侧 · H5 单栏**
+
+| 咨询首页 | 商品咨询与领券 | 物流查询 |
+| :---: | :---: | :---: |
+| ![咨询首页](ui/01-consult-home.png) | ![商品咨询与领券](ui/04-products-coupons.png) | ![物流查询](ui/02-logistics.png) |
+
+| 换货确认卡片 | 转人工排队 | 人工坐席接待 |
+| :---: | :---: | :---: |
+| ![换货确认卡片](ui/03-exchange-confirm.png) | ![转人工排队](ui/05-handoff-queue.png) | ![人工坐席接待](ui/06-human-agent.png) |
+
+**客户侧 · PC 三栏**（会话列表 / 对话与卡片 / 订单与自助服务）
+
+![PC 三栏客服界面](ui/07-pc-desktop.png)
+
+## 技术架构
+
+```text
+客户侧 web（PC 三栏 / H5 单栏）          坐席工作台 workbench
+   React + TypeScript + Vite                React + TypeScript + Vite
+        │ REST /api + WebSocket                   │ REST /api + WebSocket
+        └────────────────────┬─────────────────────┘
+                             ▼
+                    FastAPI backend (:8000)
+         JWT 认证 · 会话/消息 · 卡片生成 · 转人工队列 · WS 接入
+          │                 │                    │
+          │ LangGraph       │ Redis Pub/Sub      │ MCP Streamable HTTP
+          ▼                 ▼                    ▼
+   AI 编排 runtime      Redis (:6379)       mcp-server (:8001)
+   agent ↔ tools 循环   跨进程事件广播       商品/订单/物流/优惠券/
+   AsyncPostgresSaver   转人工有序队列        售后/知识检索(pgvector)
+   确认卡片中断与恢复
+          │
+          ├──► 火山方舟 Ark（Chat 模型 + Embedding 模型；无 Key/未开通时自动回退规则假模型与哈希向量）
+          └──► Langfuse（可选：每轮对话 Trace，记录模型输入输出、延迟、token 与工具调用）
+
+                 PostgreSQL 16 + pgvector (:5432)
+     业务数据 · LangGraph checkpoint · 商品/知识库向量（2048 维）
+```
+
+**分层职责**
+
+| 层 | 模块 | 说明 |
+| --- | --- | --- |
+| 接入层 | `web/`、`workbench/` | 客户侧响应式适配 PC 三栏与 H5 单栏；工作台提供在线切换、队列接入、会话聊天与 AI 交接摘要 |
+| 服务层 | `backend/` | FastAPI + SQLAlchemy(async) + WebSocket：认证、会话、订单/券接口、卡片组装、转人工队列与人工接待 |
+| AI 编排层 | `backend/app/ai/` | LangGraph `agent ↔ tools` 循环，状态按 Session 持久化到 PostgreSQL；流式推送回复；写操作通过 `interrupt` 暂停并等待确认卡片恢复执行 |
+| 工具层 | `mcp-server/` | MCP 工具服务（Streamable HTTP）：`search_products`、`get_product_detail`、`list_orders`、`get_logistics`、`create_aftersale`、`claim_coupon`、`search_knowledge` 等，调用时注入客户身份 |
+| 数据层 | PostgreSQL + pgvector、Redis | PostgreSQL 存业务表、LangGraph checkpoint 与向量索引；Redis 负责 WebSocket 跨进程广播与转人工排队 |
+| 模型层 | 火山方舟 Ark | OpenAI 兼容接口调用对话模型与 embedding 模型；`ARK_API_KEY` 为空或 `AI_FAKE=1` 时使用内置规则假模型，离线可跑通全部流程 |
+| 可观测性 | Langfuse（可选） | 通过 LangChain CallbackHandler 采集每轮对话的 Generation 与工具调用 |
+
+**核心链路**
+
+1. **对话与卡片**：客户发送消息 → 后端调用 LangGraph 执行一轮 `agent ↔ tools` → 模型按需经 MCP 调用业务工具 → 后端将工具结果组装为商品/订单/物流/优惠券/售后卡片，与回复一起持久化并经 WebSocket 推送。
+2. **写操作确认**：`create_aftersale`、`claim_coupon` 等写工具触发 LangGraph 中断，先返回确认卡片；客户点击「确认」后以 `Command(resume=...)` 恢复执行，真正落库并生成售后单或领取优惠券。
+3. **商品咨询**：先做目录匹配；未匹配且缺少宠物/品类线索时进入需求澄清，信息足够后进入推荐或展示商品列表（最多 4 个）。
+4. **知识检索（RAG）**：商品说明、尺码指南、活动规则、售后政策与 FAQ 经 embedding 写入 pgvector，由 `search_knowledge` 做相似度检索。
+5. **转人工**：客户申请转人工进入 Redis 有序队列并实时推送位次；坐席在工作台接入后会话转为人工接待，坐席侧展示 AI 交接摘要与订单/售后上下文；结束会话后回落 AI 接待。
+
+**部署拓扑**
+
+`docker compose up -d --build` 启动 `db`（PostgreSQL 16 + pgvector）、`redis`、`mcp-server`、`backend`、`web`、`workbench` 六个服务；`web` 与 `workbench` 由 Nginx 托管并反向代理到后端，见 [docker-compose.yml](docker-compose.yml)。
+
+## 快速开始
+
+### 方式一：docker compose 一键启动
 
 ```bash
 cp .env.example .env
@@ -28,7 +105,7 @@ docker compose up -d --build
 | 坐席工作台 | http://localhost:8081 |
 | 后端 API | http://localhost:8000 （健康检查 `/api/health`） |
 | MCP 工具服务 | http://localhost:8001/mcp |
-| PostgreSQL(pgvector) | localhost:5432 |
+| PostgreSQL (pgvector) | localhost:5432 |
 | Redis | localhost:6379 |
 
 首次启动会自动执行 Alembic 迁移与种子脚本（登录页也会显示演示账号提示）。
@@ -117,7 +194,7 @@ AI_FAKE=0                     # 置 1 强制使用规则假模型
 
 ### Langfuse 可观测性（可选）
 
-接入本机已有的 Langfuse 栈（默认 `http://localhost:3000`），在栈内使用本项目专用项目 `xiaoke-cs` 追踪真实模型对话链：
+接入本机已有的 Langfuse 栈（默认 `http://localhost:3000`），使用专用项目 `xiaoke-cs` 追踪真实模型对话链：
 
 ```bash
 LANGFUSE_ENABLED=true
@@ -130,7 +207,7 @@ LANGFUSE_SECRET_KEY=sk-lf-...
 - 每轮客户消息（以及确认卡片的恢复执行）生成一条 Trace：`session_id` = 会话 ID，`user_id` = 客户 ID，带 `env:local`、`model:<模型ID>` 标签和 `customer_id`、`turn_kind`、`user_text` 元数据；Trace 下记录 LLM 输入输出、延迟、token 用量与工具调用（经 LangChain `CallbackHandler`）。
 - 只在 `LANGFUSE_ENABLED=true`、密钥齐全且使用真实模型时启用；假模型、`pytest` 与种子脚本不依赖 Langfuse。未配置、服务不可用或鉴权失败时启动日志告警并静默降级，不影响对话。
 - `scripts/start.sh` 会在检测到本机 `jxc-langfuse-*` 容器且 `:3000` 未运行时自动拉起它们；没有该容器则跳过启动。
-- docker-compose 部署时容器内访问宿主机 Langfuse 可将 `LANGFUSE_HOST` 设为 `http://host.docker.internal:3000`。
+- docker compose 部署时容器内访问宿主机 Langfuse 可将 `LANGFUSE_HOST` 设为 `http://host.docker.internal:3000`。
 - 开发演示环境保留完整对话内容（不脱敏），仅做追踪，不使用 Prompt Management、评测或反馈打分。
 
 ## 测试
@@ -151,6 +228,5 @@ mcp-server/     MCP 工具服务：search_products / list_orders / get_logistics
 web/            客户侧 React 应用（响应式适配 PC 三栏与 H5）
 workbench/      坐席工作台 React 应用（队列、接入、聊天、交接摘要与订单上下文）
 docker/         本地 Postgres+pgvector 构建镜像
-CONTEXT.md      领域术语表
-docs/adr/       架构决策记录
+ui/             界面原型与截图资源
 ```
