@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小禾宠物店 · 客服交互原型</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --p:#006F96;
+ --ink:color-mix(in srgb,var(--p) 16%,#191d28);
+ --sub:color-mix(in srgb,var(--p) 12%,#646975);
+ --strong:color-mix(in srgb,var(--p) 77%,#111625);
+ --line:color-mix(in srgb,var(--p) 7%,#f3f3f4);
+ --edge:color-mix(in srgb,var(--p) 13%,#f4f5f7);
+ --m:color-mix(in srgb,var(--p) 10%,white);
+ --tint:color-mix(in srgb,var(--p) 6%,white);
+ --soft:color-mix(in srgb,var(--p) 17%,white);
+ --halo:color-mix(in srgb,var(--p) 23%,white);
+ --bg:color-mix(in srgb,var(--p) 2.5%,#fafafa);
+ --canvas:color-mix(in srgb,var(--p) 6%,#f6f6f7);
+ --ring:color-mix(in srgb,var(--p) 65%,white);
+ --mutedInk:color-mix(in srgb,var(--ink) 60%,var(--sub));
+ --face:color-mix(in srgb,var(--p) 39%,#131827);
+}
+body{margin:0;color:var(--ink);font:14px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(ellipse at 14% 0,var(--soft),transparent 60%),var(--canvas);height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);padding:0 2.5vw 3vh;justify-items:center}
+button,input,select{font:inherit;color:inherit;border:none;background:none;padding:0}
+button{cursor:pointer;transition:background .15s,transform .14s;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:500}
+button:hover{color:var(--p);background:var(--tint)}
+button:active{transform:scale(.98)}
+button:disabled{cursor:default;color:var(--sub);background:var(--bg)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+svg{flex:none;vertical-align:middle}
+h1,h2,h3,p{margin:0}h1{font-size:21px}h2{font-size:17px}h3{font-size:16px}
+small,.muted{font-size:13px;color:var(--sub)}
+.row,.between,.actions,.bar,.logo,.who{display:flex;align-items:center;gap:10px}
+.between,.bar{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.bar{width:min(100%,1300px);height:62px}
+.logo{font-size:20px;font-weight:700;gap:9px}
+.logo small{font-weight:500;margin-left:6px;padding-left:15px;border-left:1px solid var(--edge)}
+.bar button{font-size:13px;border-radius:20px;padding:7px 13px;color:var(--mutedInk)}
+.bar button:hover,.bar .selected{background:white;box-shadow:0 2px 5px #20243410}
+.bar .row{gap:5px}
+#shell{width:min(100%,1300px);height:100%;max-height:1000px;align-self:center;display:grid;grid-template-columns:clamp(200px,18vw,243px) minmax(0,1fr) clamp(275px,24vw,337px);border-radius:22px;background:white;overflow:hidden;box-shadow:0 18px 52px -28px #20243442,0 2px 4px #2024340a;position:relative}
+aside{overflow:auto;padding:22px;scrollbar-width:thin}
+#left{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;padding:20px 15px}
+#right{border-left:1px solid var(--line)}
+#left .history{flex:1;overflow:auto}
+.history button{width:100%;justify-content:start;border-radius:11px;padding:12px;gap:12px;color:var(--mutedInk);text-align:left}
+.history span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.history .selected{background:var(--m);color:var(--p);font-weight:600}
+.history small{display:block;margin:12px}
+.account{border-top:1px solid var(--line);padding:17px 5px 0;display:flex;gap:10px;align-items:center}
+.initial,.avatar{background:#ffedc3;color:#775017;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:16px;flex:none}
+.avatar{background:var(--soft)}
+#chat{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg);position:relative}
+header{padding:15px 24px;background:white;border-bottom:1px solid var(--line)}
+header .avatar{width:43px;height:43px}
+.online{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.online:before{content:"";background:#11ad78;border-radius:50%;width:7px;height:7px}
+.btn,.primary,.outline,.soft,.pill,.tag{border-radius:11px;background:var(--bg);padding:10px 16px;font-size:14px;font-weight:600;line-height:1.5}
+.primary{background:var(--p);color:white}
+.primary:hover{background:var(--strong);color:white}
+.soft{background:var(--m);color:var(--p)}
+.soft:hover{background:var(--soft)}
+.outline,.pill{background:white;border:1px solid var(--edge);border-radius:30px;color:var(--p);padding:8px 15px;font-weight:500}
+.pill{font-size:13px;color:var(--mutedInk);white-space:nowrap;padding:8px 13px}
+.pill svg,.text,.accent,.link svg:first-child{color:var(--p)}
+.text{font-size:13px;padding:4px;gap:2px}
+.tag{color:#895800;background:#fff3d8;padding:4px 10px;border-radius:15px;font-size:12px}
+.actions{margin-top:15px}
+.actions button{flex:1;padding:10px 6px}
+.full{width:100%}
+.order{padding:20px 0;border-bottom:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:13px;margin:15px 0}
+.item small{display:block;margin-top:5px}
+.order .actions button{font-size:13px}
+.link{padding:10px 0;width:100%;text-align:left;gap:12px;border-radius:8px}
+.link .grow{text-align:left}
+.link svg:last-child{color:var(--sub)}
+.tile{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--m);color:var(--p)}
+#feed{overflow:auto;overscroll-behavior:contain;padding:21px 24px 12px;scrollbar-width:thin;overflow-wrap:anywhere}
+.time,.notice{text-align:center;color:var(--sub);font-size:12px;margin:1px auto 17px}
+.notice{background:var(--m);color:var(--strong);border-radius:20px;padding:5px 15px;width:fit-content}
+.mine{background:var(--p);color:white;border-radius:17px 4px 17px 17px;padding:12px 16px;width:fit-content;max-width:85%;margin:0 0 21px auto;font-size:15px;white-space:pre-wrap}
+.reply{display:flex;gap:11px;align-items:flex-start;margin:0 0 20px;max-width:560px}
+.reply>div:last-child{min-width:0;flex:1}
+.by{font-size:12px;color:var(--sub);margin-bottom:5px}
+.bubble,.card,.homecard{border-radius:18px;background:white;box-shadow:0 2px 3px #20243408;border:1px solid var(--line);padding:17px}
+.bubble{border-radius:4px 16px 16px 16px;font-size:15px;padding:11px 15px;width:fit-content;line-height:1.7}
+.card{max-width:454px;margin-top:10px}
+.card .item:first-child{margin-top:0}
+.suggest,.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.suggest button{color:var(--p)}
+.warm{background:#fff2e6;color:#9c430f;padding:10px 12px;margin:10px 0;border-radius:11px}
+.warm button{background:#b14a16;color:white;font-size:13px;border-radius:22px;padding:6px 16px}
+.warm button:disabled{background:#ffe2c6;color:#904314}
+.price{font-size:23px;color:#b4491c;font-weight:650;margin-top:5px}
+.price small{color:inherit;font-weight:500}
+.delivery,.sizes{padding:16px;border-radius:14px;background:var(--tint);margin-bottom:15px;color:var(--p)}
+.delivery strong{font-size:19px}
+.timeline{padding:5px 0 1px 10px;margin-top:10px}
+.step{border-left:2px solid var(--edge);padding:0 0 17px 19px;position:relative;color:var(--sub)}
+.step:last-child{border-color:transparent}
+.step:before{content:"";position:absolute;width:9px;height:9px;left:-5.5px;top:6px;background:var(--halo);border-radius:50%}
+.step:first-child{color:var(--p);font-weight:600}
+.step:first-child:before{background:var(--p);box-shadow:0 0 0 4px var(--m)}
+.step small{display:block;font-weight:400;margin-top:3px}
+.sizes{justify-content:space-around;background:var(--bg);text-align:center}
+.sizes strong{display:block;font-size:21px}
+.note{margin:14px 0 0;padding-top:13px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+.queue{text-align:center;margin:15px auto 12px;padding:23px}
+.queue h2{margin:15px 0 7px}
+.queue .tile{width:60px;height:60px;margin:auto;border-radius:50%}
+.queue p{margin:14px auto}
+footer{padding:0 22px 20px}
+.quick{margin:3px 0 11px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+.quick button{flex:none}
+.entry{background:white;border:1px solid var(--edge);border-radius:17px;box-shadow:0 3px 10px #20243404;display:flex;align-items:center;padding:10px;gap:4px}
+.entry:focus-within{border-color:var(--ring);box-shadow:0 0 0 3px var(--m)}
+.entry input{flex:1;min-width:0;padding:0 6px;outline:0;font-size:15px}
+.icon{width:36px;height:36px;border-radius:50%;color:var(--sub);flex:none}
+.icon.send{color:white;background:var(--p);width:39px;height:39px}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:5px 9px 20px;gap:5px}
+.hero h1{font-size:25px;margin-bottom:6px}
+.hero p{color:var(--mutedInk);font-size:15px}
+.hero .art{position:relative;display:grid;place-items:center;background:var(--halo);border-radius:50%;width:103px;height:103px}
+.art:before{content:"";width:22px;height:22px;background:#ffe49a;position:absolute;right:0;top:5px;border-radius:50%}
+.art svg{position:relative}
+.homecard{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 5px}
+.grid button{flex-direction:column;font-size:13px;border-radius:13px;gap:8px;padding:3px 0}
+.grid .tile{width:46px;height:46px;border-radius:16px}
+.grid button:nth-child(2) .tile{color:#356cc9;background:#e9f1ff}
+.grid button:nth-child(3) .tile{color:#a56208;background:#fff1d5}
+.grid button:nth-child(4) .tile{color:#c5512a;background:#ffece5}
+.homecard .order{border:0;padding:0}
+.homecard .item{margin-bottom:0}
+.faq{padding-top:12px;padding-bottom:6px}
+.faq button.link{padding:13px 0}
+.faq .link+.link{border-top:1px solid var(--line);border-radius:0}
+dialog{border:0;border-radius:22px;width:min(440px,94vw);max-height:86dvh;color:var(--ink);padding:0;box-shadow:0 22px 64px #20243430}
+dialog::backdrop{background:#2024345c;backdrop-filter:blur(2px)}
+.dialog-head{position:sticky;top:0;background:white;padding:13px 20px;border-bottom:1px solid var(--line);z-index:2}
+#detail{padding:18px 21px 24px}
+#detail .order:first-child{padding-top:0}
+#detail p{line-height:1.85;margin:9px 0 14px}
+#detail label{display:block;margin:15px 0;font-weight:600}
+select{display:block;width:100%;margin-top:7px;background:var(--bg);padding:13px;border-radius:10px;border:1px solid var(--line);font-weight:400}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:10;background:var(--ink);color:white;border-radius:25px;padding:10px 19px;pointer-events:none;width:max-content;max-width:90vw}
+#toast:empty{display:none}
+.compact #shell{width:min(100%,410px);max-height:860px;display:flex;border:1px solid #fff;border-radius:29px}
+.compact #chat{flex:1;background:linear-gradient(var(--m), var(--bg) 150px)}
+.compact #chat.welcome{background:linear-gradient(var(--soft), var(--bg) 300px)}
+.compact aside,.wide .mobile,.compact .desktop{display:none}
+.compact header{background:transparent;border:none;padding:11px 14px;position:relative;min-height:62px}
+.compact header h2{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:16px}
+.compact header .outline{font-size:13px;padding:7px 11px;gap:4px}
+.compact #feed{padding:10px 15px}
+.compact .reply{gap:8px}
+.compact .card{padding:14px}
+.compact .entry{padding:6px 7px;border-radius:27px}
+.compact footer{padding:0 14px max(15px,env(safe-area-inset-bottom))}
+.compact .quick{justify-content:space-between;gap:5px}
+.compact .quick button{font-size:13px;flex:1;padding:8px 5px;gap:4px}
+.compact .entry input{font-size:16px}
+@media(max-width:980px){.wide #shell{grid-template-columns:minmax(0,1fr) 280px}.wide #left{display:none}.wide .mobile.history-toggle{display:flex}}
+@media(max-width:700px){
+body{padding:0;background:white}
+.bar{height:39px;padding:0 11px;background:var(--tint)}
+.bar .logo{font-size:12px;color:var(--sub);font-weight:500}
+.bar .logo svg,.bar .logo small,.bar .mode{display:none}
+.bar button{font-size:12px;padding:4px 8px}
+.compact #shell{width:100%;max-height:none;border-radius:0;border:0;box-shadow:none}
+dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:370px){.hero h1{font-size:21px}.hero .art,.hero .art svg{width:80px;height:80px}.compact #feed{padding:6px 10px}.compact .reply>div:first-child{display:none}.compact header h2{font-size:14px}.compact .quick button{font-size:12px}.compact footer{padding-inline:9px}.item{gap:9px}.compact .card{padding:12px}.compact header{padding-inline:6px}}
+.compact #left,.compact #right{display:none}
+.price small{display:inline;margin-left:4px}
+.wide .card .actions{margin-top:9px}
+.wide .card .item{margin:0 0 8px}
+.wide .reply .card{padding:13px 16px}
+.wide .reply .warm{margin:6px 0}
+.wide .reply .suggest{margin-top:10px}
+.wide .reply{margin-bottom:8px}
+.wide .quick{margin:6px 0 9px}
+.wide #feed{padding-top:13px}
+.wide .time{margin-bottom:10px}
+.wide .mine{margin-bottom:15px}
+.compact .hero{padding-block:0 12px}
+.compact .faq .link{padding:10px 0}
+.compact .homecard{margin-bottom:11px}
+.compact .reply .card .item{margin-bottom:9px}
+.compact .reply .actions{margin-top:10px}
+.compact .reply .actions .text{padding:5px}
+.compact .reply .warm{margin:6px 0}
+.compact .reply{margin-bottom:9px}
+.compact .time{margin-bottom:10px}
+.compact .mine{margin-bottom:14px}
+@media(max-width:375px){.homecard{padding-inline:10px}.homecard .item .pill{padding:6px 8px}}
+body,#chat{grid-template-columns:minmax(0,1fr)}
+#shell,footer,.entry,.quick,#feed{min-width:0}
+@media(max-width:350px){
+ .compact .quick button{font-size:12px;padding:9px 3px;gap:3px}
+ .compact .quick button svg{width:15px}
+ .compact .hero{padding-inline:4px}
+}
+</style>
+<body>
+<svg style="position:absolute;pointer-events:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" viewBox="0 0 0 0"><defs><linearGradient id="sky" x1="0%" x2="10%" y1="0%" y2="100%"><stop stop-color="#D7F5E9"/><stop offset="1" stop-color="#F5F8F7"/></linearGradient><linearGradient id="leaf" x1="0%" x2="10%" y1="0%" y2="100%"><stop stop-color="var(--ring)"/><stop offset="1" stop-color="var(--p)"/></linearGradient><linearGradient id="head" x1="0%" x2="10%" y1="0%" y2="100%"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="var(--halo)"/></linearGradient><linearGradient id="eye" x1="0%" x2="10%" y1="0%" y2="100%"><stop stop-color="var(--face)"/><stop offset="1" stop-color="var(--ink)"/></linearGradient><linearGradient id="sun" x1="0%" x2="10%" y1="0%" y2="100%"><stop stop-color="#FFE79A"/><stop offset="1" stop-color="#F4AE23"/></linearGradient><linearGradient id="canvas" x1="0%" x2="10%" y1="0%" y2="100%"><stop stop-color="#EDF4F1"/><stop offset="1" stop-color="#DCECE6"/></linearGradient><linearGradient id="sea" x1="0%" x2="10%" y1="0%" y2="100%"><stop stop-color="var(--ring)"/><stop offset="1" stop-color="var(--p)"/></linearGradient></defs><symbol id="bot" viewBox="0 0 118 100"><g transform="translate(0 0) scale(1)" ><path d="M58 34Q58 23 52 13" fill="none" stroke="var(--p)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M55 23Q34 26 32 8 52 5 55 23" fill="url(#leaf)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M57 23Q56 0 83 3 80 25 57 23" fill="url(#leaf)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /><path d="M14 68C7 6 111 9 104 69" fill="none" stroke="var(--strong)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><rect x="4" y="50" width="18" height="31" rx="9" fill="url(#sun)" stroke="none" stroke-width="1"/><rect x="96" y="50" width="18" height="31" rx="9" fill="url(#sun)" stroke="none" stroke-width="1"/><rect x="13" y="28" width="92" height="68" rx="32" fill="url(#head)" stroke="#FFFFFF" stroke-width="1.5"/><rect x="22" y="40" width="74" height="43" rx="22" fill="url(#eye)" stroke="none" stroke-width="1"/><path d="M36 60Q40 50 45 60M71 60Q75 50 80 60" fill="none" stroke="var(--m)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M52 66Q58 74 65 66" fill="none" stroke="var(--m)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><rect x="31" y="65" width="10" height="4" rx="2" fill="#FFA086" stroke="none" stroke-width="1"/><rect x="77" y="65" width="10" height="4" rx="2" fill="#FFA086" stroke="none" stroke-width="1"/><path d="M104 75Q105 89 83 88" fill="none" stroke="var(--p)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><rect x="74" y="85" width="12" height="6" rx="3" fill="var(--p)" stroke="none" stroke-width="1"/></g></symbol><symbol id="harness" viewBox="0 0 100 100"><rect width="100" height="100" rx="16" fill="#DDEFF6"/>
+<circle cx="50" cy="47" r="40" fill="#C5E4F1"/>
+<ellipse cx="50" cy="91" rx="33" ry="4" fill="#B1CCDA"/>
+<path d="M33 48Q22 57 20 80Q18 91 31 91L68 91Q84 92 80 77Q76 56 66 48Z" fill="#DA8546" stroke="#9B572A" stroke-width="1.4"/>
+<path d="M28 76Q17 77 20 88Q26 94 35 89M71 76Q84 76 81 88Q76 94 65 89" fill="#FFFAEB"/>
+<path d="M28 54L38 51 50 64 62 51 73 55 64 73 71 85Q50 96 29 85L36 73Z" fill="#007FAC" stroke="#094765" stroke-width="3" stroke-linejoin="round"/>
+<path d="M31 57L43 73 35 85M69 57L57 73 65 85" fill="none" stroke="#8ED6E7" stroke-width="2" stroke-dasharray="3 2"/>
+<rect x="39" y="70" width="22" height="12" rx="4" fill="#0A3D5D"/><rect x="43" y="72" width="14" height="8" rx="2" fill="#FFC85E"/>
+<path d="M24 35Q11 21 16 8Q20 2 38 18Q50 14 62 18Q82 1 85 10Q89 22 77 36Q85 54 64 61Q50 66 34 60Q15 52 24 35Z" fill="#EB9950" stroke="#935227" stroke-width="1.6"/>
+<path d="M21 14Q21 22 27 29L33 22ZM80 14Q80 23 74 29L68 22Z" fill="#F5B3A1"/>
+<path d="M46 18Q50 17 54 18L56 33Q60 43 77 43Q74 62 50 62Q25 61 23 44Q40 43 44 33Z" fill="#FFFAED"/>
+<g fill="#332720"><circle cx="36" cy="35" r="3.6"/><circle cx="64" cy="35" r="3.6"/><path d="M44 42Q45 37 56 41Q56 45 50 47Q45 46 44 42"/></g>
+<circle cx="37" cy="34" r="1.1" fill="#FFF"/><circle cx="65" cy="34" r="1.1" fill="#FFF"/>
+<path d="M45 50Q49 62 55 50L50 47Z" fill="#ED827E"/><path d="M40 47Q44 54 50 46Q56 54 60 47" stroke="#463127" fill="none" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="food" viewBox="0 0 100 100"><rect width="100" height="100" rx="16" fill="#FFF2D9"/>
+<ellipse cx="51" cy="89" rx="34" ry="5" fill="#ECDAB6"/>
+<path d="M21 10 Q51 7 79 10L77 22 82 82 77 89H23L18 82 23 22Z" fill="#F9AD48" stroke="#B86629" stroke-width="1.2"/>
+<path d="M72 12L78 10 76 22 81 82 76 88 71 81Z" fill="#D67D2F"/>
+<path d="M22 13H77M23 18H76" stroke="#FFF2CD" stroke-width="2"/>
+<path d="M23 23L74 23 77 67Q48 82 21 65Z" fill="#FFFAED"/>
+<rect x="33" y="26" width="32" height="6" rx="3" fill="#185979"/>
+<path d="M29 53L30 36Q31 33 35 36L44 42Q50 40 55 42L65 35Q69 34 69 38L68 55Q73 72 50 74 25 73 29 53Z" fill="#F6A34D" stroke="#8E4827" stroke-width="1.4"/>
+<path d="M33 40L40 44 33 48M66 40L59 44 65 48" fill="#EF8671"/>
+<path d="M46 43L47 47M52 43L51 47M31 54L36 56M67 54L62 56" stroke="#B65A25" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M30 61Q40 61 49 53 57 61 68 61 67 73 49 73 32 73 30 61" fill="#FFF9E6"/>
+<g fill="#402D27"><circle cx="40" cy="54" r="2.4"/><circle cx="58" cy="54" r="2.4"/><path d="M46 58H52L49 61Z"/></g>
+<path d="M44 62Q46 65 49 61 52 65 54 62M36 59L25 57M36 62L25 64M62 59L73 56M62 62L73 64" stroke="#4C3026" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+<path d="M21 74Q47 81 76 74L77 87 23 87Z" fill="#135977"/>
+<path d="M38 82Q44 75 54 82L60 78V86L54 82Q45 89 38 82" fill="#FFF5C8"/></symbol></svg>
+<div class="bar"><div class="logo"><svg width="48" height="42"><use href="#bot"/></svg>小禾宠物店 <small>交互原型 · 模拟数据</small></div><div class="row">
+<div class="row" id="tools"></div>
+</div></div>
+<div id="shell">
+<aside id="left"></aside>
+<main id="chat">
+<header class="between"></header>
+<div id="feed" role="log" aria-label="咨询记录"></div>
+<footer><div class="quick"></div><form class="entry"><button type="button" data-a="more" class="icon" aria-label="更多服务"></button><input aria-label="消息" maxlength="500" autocomplete="off" placeholder="输入你想问的问题…"><button type="button" data-a="emoji" class="icon" aria-label="表情"></button><button class="icon send" aria-label="发送"></button></form></footer>
+</main>
+<aside id="right"></aside>
+</div>
+<dialog aria-labelledby="heading"><div class="between dialog-head"><h2 id="heading"></h2><button class="icon" data-a="close" aria-label="关闭">✕</button></div><div id="detail"></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+const paths={"back":"M15 5l-7 7 7 7","next":"M9 5l7 7-7 7","head":"M3 14v-2a9 9 0 0 1 18 0v6a3 3 0 0 1-3 3h-5M6 11H4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1ZM20 11h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2","truck":"M2 17V5h12v12H8m-6 0h2m10-9h4l4 5v4h-2m-4 0h-2m2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0m-12 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 9v4h4","box":"M12 2 2.5 7v10L12 22l9.5-5V7L12 2Zm0 10v10M3 7l9 5 9-5M7 4.7l9.6 4.8v4","swap":"M4 8h16l-5-5m5 13H4l5 5","coupon":"M3 5h18v5a2 2 0 1 0 0 4v5H3v-5a2 2 0 1 0 0-4V5Zm12 0v2m0 4v2m0 4v2","arrow":"M5 12h14m-6-6 6 6-6 6","up":"M12 19V5M5 12l7-7 7 7","plus":"M5 12h14M12 5v14","smile":"M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M8 14q4 5 8 0m-7-5v1m6-1v1","clock":"M3 12a9 9 0 1 0 9-9 9 9 0 0 0-8 5M3 3v5h5m4-1v5l3 2","bag":"M4 7h16l1 14H3L4 7ZM9 10V6a3 3 0 1 1 6 0v4","copy":"M9 9h12v12H9zM5 15H3V3h12v2","check":"M5 12l5 5L20 7","chat":"M21 11.5a9 9 0 0 1-9 9q-2 0-4-1L3 21l1.4-5A9 9 0 1 1 21 11.5ZM8 10h8m-8 4h5","photo":"M3 4h18v16H3ZM3 17l5-5 4 4 5-6 4 5M8 8h.3","shield":"M12 2l8 3v6q0 7-8 11-8-4-8-11V5Zm-4 9 3 3 5-5","edit":"M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4","down":"M5 9l7 7 7-7","send":"M3 4l18 8-18 8 2-8-2-8Zm2 8h9","star":"M12 2Q13 11 22 12 13 13 12 22 11 13 2 12 11 11 12 2Z"}
+</script>
+<script>
+const sizes=[['S',32,39],['M',40,47],['L',48,55],['XL',56,65]]
+const Demo=(()=>{
+  const user=text=>({who:'me',text})
+  const bot=(text,card='',next=[])=>({who:'bot',text,card,next})
+  const system=text=>({who:'system',text})
+  const agent=text=>({who:'agent',text})
+  const presets={
+    product:['狗狗胸围 45 cm，胸背带选什么码？有优惠吗？',bot('建议选 M 码，适合胸围 40–47 cm 的狗狗。现在有满 100 减 20 的店铺券，领券后预计到手 109 元。','product',['怎么量胸围？','尺码不合适能换吗？'])],
+    track:['我的猫粮到哪儿了？',bot('包裹已到杭州，预计今天送达。','track',['能改地址吗？','可以放驿站吗？'])],
+    swap:['胸背带偏小，想换 M 码',bot('请核对换货信息，确认后再提交。','swap')],
+    promo:['宠物用品有哪些满减活动？',bot('轻行犬用胸背带可用满 100 减 20 的店铺券，每人限领一张。','coupon',['胸背带尺码怎么选？'])],
+    address:['可以修改收货地址吗？',bot('猫粮已经发货，修改地址需配送员确认。我可以帮你转人工跟进。','',['转人工'])],
+    food:['想了解一下这款猫粮',bot('鲜鸡全价成猫粮为鸡肉配方，每袋 2 kg，适合成年猫。开封后请封紧袋口，放在阴凉干燥处。','food',['我的猫粮到哪了？'])],
+    rules:['胸背带偏小，怎么换货？',bot('胸背带签收 7 天内，未使用且吊牌齐全，可申请换货。提交申请后请等审核通过再寄回。','',['申请换货','查看售后进度'])],
+    measure:['怎么量胸围？',bot('让狗狗自然站立，用软尺绕前腿后方胸部最宽处量一圈，贴合毛发但不要勒紧，再对照尺码表。','size')],
+    station:['猫粮能放驿站吗？白天不在家。',bot('需要配送员确认驿站能否代收。你可以转人工，我会把猫粮订单和这段对话一并交给客服。','',['转人工'])],
+    help:['你好',bot('你好，我是小禾。可以帮你查猫粮物流、选胸背带尺码或申请换货。','',['查物流','商品咨询','申请换货','转人工'])]
+  }
+  function initial(){
+    const threads=['product','track','address','rules','promo'].map((key,i)=>({
+      title:['胸背带尺码和优惠','猫粮物流进度','修改收货地址','换货规则','宠物用品优惠券规则'][i],
+      mode:'ai',messages:[user(presets[key][0]),presets[key][1]],draft:'',time:i<2?'今天 09:41':'昨天 16:20'
+    }))
+    return {threads,index:0,claimed:false,ticket:null,size:'M',reason:'尺码偏小',batch:0}
+  }
+  function intent(text){
+    return [['human',/人工|真人/],['progress',/售后进度|申请进度|审核/],['station',/驿站|代收/],['address',/地址/],['measure',/量胸围|怎么量|尺码表/],['rules',/能换|怎么换|退换规则|退货|退款/],['swap',/换货|换成|换大|换小|换\s*[mlx]+|胸背带偏小/i],['track',/物流|快递|到哪|发货|配送|送达/],['food',/猫粮|成猫|鸡肉|开封/],['product',/犬|狗|胸背|胸围|尺码|选码|商品咨询/],['promo',/活动|满减|券|优惠/],['orders',/订单/]].find(pair=>pair[1].test(text))?.[0]||'help'
+  }
+  function reduce(s,a){
+    let t=s.threads[s.index], msgs=t.messages
+    const push=(...items)=>msgs.push(...items)
+    if(a.type==='new'){
+      if(!msgs.length)return
+      s.threads.unshift({title:'新咨询',mode:'ai',messages:[],draft:'',time:a.time})
+      s.index=0
+    }else if(a.type==='switch')s.index=a.index
+    else if(a.type==='claim')s.claimed=true
+    else if(a.type==='save'&&!s.ticket){s.size=a.size;s.reason=a.reason}
+    else if(a.type==='submit'&&!s.ticket){
+      s.ticket={id:'SH20261219001',size:s.size,reason:s.reason}
+      push(system('换货申请已提交'),bot('申请编号 '+s.ticket.id+'，请等待人工审核。审核通过前无需寄回。','progress'))
+    }else if(a.type==='cancel'&&t.mode==='queue'){
+      t.mode='ai';push(system('已取消排队，恢复小禾接待'))
+    }else if(a.type==='join'&&t.mode==='queue'){
+      t.mode='human';push(system('人工客服小林已接入'))
+      const detail=msgs.filter(m=>m.who==='me').map(m=>m.text).join(' ')
+      push(agent(/驿站/.test(detail)?'你好，我是小林。猫粮还在运输中，你想把它放在哪家驿站？':/猫粮|物流|快递/.test(detail)?'你好，我是小林。看到你在查询猫粮订单，需要我帮你联系配送员吗？':'你好，我是小林。之前的对话我看到了，你可以继续补充情况。'))
+    }else if(a.type==='end'&&t.mode==='human'){
+      t.mode='ai';push(system('人工会话已结束，已由小禾继续服务'))
+    }else if(a.type==='ask'){
+      let key=a.key||intent(a.text), text=a.text||presets[key]?.[0]||'转人工'
+      if(key==='help'&&/^\d{2}(?:\.\d+)?\s*(cm|厘米|公分)?$/i.test(text)&&msgs.some(m=>m.card==='product'))key='product'
+      if(!msgs.length)t.title=text.slice(0,15)
+      push(user(text))
+      if(t.mode==='queue')return
+      if(t.mode==='human'){
+        push(agent(/驿站|东门|配送|联系/.test(text)?'好的，我会联系配送员确认能否寄存，有消息就在这里回复你。':/谢/.test(text)?'不客气，还有其他需要我帮忙的吗？':'收到，我会跟进这条信息。你可以继续补充，也可以结束人工会话。'))
+      }else if(key==='human'){t.mode='queue';push(system('已申请转人工'))}
+      else if(key==='orders')push(bot('你有两笔近期订单，请选择要咨询的商品。','orders'))
+      else if(key==='progress'||(key==='swap'&&s.ticket))push(bot(s.ticket?'换货申请正在等待人工审核。':'还没有提交售后申请。', 'progress'))
+      else {
+        if(key==='swap'){
+          const match=text.match(/(XL|M|L)\s*码/i)
+          s.size=match?match[1].toUpperCase():'M'
+          s.reason='尺码偏小'
+        }
+        if(key==='product'){
+          const n=text.match(/(?:胸围\s*(?:是|约)?\s*|^)(\d{2,3}(?:\.\d+)?)(?:\s*(?:cm|厘米|公分))?/i)
+          const match=n&&sizes.find(([,min,max])=>Number(n[1])>=min&&Number(n[1])<=max)
+          const answer=match?'建议选 '+match[0]+' 码，适合胸围 '+match[1]+'–'+match[2]+' cm 的狗狗。领券后预计到手 109 元。':n?'这个胸围没有直接匹配的尺码，建议核对尺寸后联系人工客服。':'可以告诉我狗狗的胸围吗？用软尺绕前腿后方最宽处量一圈，单位用厘米。'
+          push({...presets.product[1],text:answer,fit:match?.[0]||''})
+        }else push(presets[key][1])
+      }
+    }
+  }
+  return {initial,reduce}
+})()
+</script>
+<script>
+const $=q=>document.querySelector(q)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const icon=(id,n=18)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[id]+'"/></svg>'
+const art=(id,n)=>'<svg width="'+n+'" height="'+n+'" aria-hidden="true"><use href="#'+id+'"/></svg>'
+const btn=(key,label,style='',i='')=>'<button type="button" data-a="'+key+'" class="'+style+'">'+(i?icon(i):'')+label+'</button>'
+const link=(key,label,i='')=>btn(key,(i?'<span class="tile">'+icon(i,20)+'</span>':'')+'<span class="grow">'+label+'</span>'+icon('next',16),'link')
+const row=(a,b,cl='')=>'<div class="between '+cl+'">'+a+b+'</div>'
+const buttons=items=>items.map(([key,label,i])=>btn(key,label,'pill',i)).join('')
+const actions=(...items)=>'<div class="actions">'+items.join('')+'</div>'
+const facts=(a,b)=>row('<small>'+a+'</small>','<b>'+b+'</b>') 
+const input=$('input'), dialog=$('dialog'), feed=$('#feed')
+const narrow=matchMedia('(max-width:700px)')
+let mobile=narrow.matches||location.hash==='#mobile',s=Demo.initial(),timer
+const thread=()=>s.threads[s.index]
+const dispatch=(type,data={})=>Demo.reduce(s,{type,...data})
+const now=()=> '今天 '+new Date().toTimeString().slice(0,5)
+if(mobile)dispatch('new',{time:now()})
+function show(title,body){
+  $('#heading').textContent=title; $('#detail').innerHTML=body
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+}
+function toast(text){
+  $('#toast').textContent=text;clearTimeout(timer)
+  timer=setTimeout(()=>$('#toast').textContent='',2200)
+}
+const goods=(harness=false,n=65,extra='',model='海湾蓝 / S 码 × 1')=>'<div class="item">'+art(harness?'harness':'food',n)+'<div class="grow"><b>'+(harness?'轻行犬用胸背带':'鲜鸡全价成猫粮')+'</b><small>'+(harness?model:'鸡肉味 / 2 kg × 1')+'</small>'+extra+'</div></div>'
+function order(harness){
+ return '<div class="order">'+row('<small>订单尾号 '+(harness?'7603':'3892')+'</small>','<b class="accent">'+(harness?s.ticket?'售后中':'已签收':'运输中')+'</b>')+goods(harness)+actions(btn(harness?'harnessOrder':'foodOrder','咨询订单','btn'),harness?btn(s.ticket?'progress':'swap',s.ticket?'售后进度':'申请售后','soft'):btn('track','查看物流','soft'))+'</div>'
+}
+function historyList(){
+ return '<div class="history"><small>最近咨询</small>'+s.threads.map((t,i)=>btn('thread'+i,'<span>'+esc(t.title)+'</span>',s.index===i?'selected':'','chat')).join('')+'</div>'
+}
+const service=[['orders','我的订单','box'],['track','查物流','truck'],['swap','退换售后','swap'],['promo','优惠活动','coupon']]
+const extra=[['product','商品咨询','bag'],['coupons','我的优惠','coupon'],['history','历史会话','clock']]
+const faq=[[['promo','宠物用品有哪些满减活动？'],['product','胸背带尺码怎么选？'],['rules','胸背带偏小，怎么换货？']],[['food','猫粮开封后怎么保存？'],['address','可以修改收货地址吗？'],['station','包裹可以放驿站吗？']]]
+function home(){
+ return '<div class="hero"><div><h1>你好，我是小禾</h1><p>想给毛孩子挑点什么？</p></div><div class="art">'+art('bot',110)+'</div></div>'+
+ '<div class="homecard grid">'+service.map(([k,t,i])=>btn(k,'<span class="tile">'+icon(i,24)+'</span>'+t)).join('')+'</div>'+
+ '<div class="homecard mobile">'+row('<h3>最近订单</h3>',btn('orders','全部订单'+icon('next',14),'text'))+goods(false,68,'<div class="row" style="margin-top:8px">'+btn('foodOrder','咨询订单','pill')+btn('track','查看物流','pill')+'</div>')+'</div>'+
+ '<div class="homecard faq">'+row('<h3>大家都在问</h3>',btn('shuffle','换一批','text','swap'))+faq[s.batch].map(([k,t])=>link('faq'+k,t)).join('')+'</div>'
+}
+const coupon=()=>row('<b>'+icon('coupon')+'　满 100 减 20</b>',s.claimed?'<button disabled>已领取 ✓</button>':btn('claim','领券'),'warm')
+const timeline=(all=false)=>'<div class="timeline">'+[['已到达杭州西湖集散中心','今天 08:35'],['已离开嘉兴转运中心','今天 05:20'],['已到达嘉兴转运中心','昨天 23:45'],['顺丰速运已揽收','昨天 17:30']].slice(0,all?4:2).map(([t,d])=>'<div class="step">'+t+'<small>'+d+'</small></div>').join('')+'</div>'
+const price='<div class="price">¥109 <small>券后价</small></div>'
+const product=(fit='')=>goods(true,83,price,fit?'海湾蓝 / '+fit+' 码有货':'海湾蓝 / S 至 XL 码')+coupon()+'<small>优惠以结算页为准</small>'
+const sizeTable='<h3>轻行犬用胸背带</h3><p>按狗狗胸围选码，测量时让狗狗自然站立。</p>'+sizes.map(([name,min,max])=>facts('胸围 '+min+'–'+max+' cm',name+' 码')).join('')
+function progress(){
+ return s.ticket?row('<h3>换货申请</h3>','<span class="tag">待审核</span>')+goods(true)+facts('申请编号',s.ticket.id)+facts('换货尺码','S 码 → '+s.ticket.size+' 码')+facts('换货原因',s.ticket.reason)+'<div class="note">请等待审核通过后再寄回原商品。</div>':'<p>暂无售后申请</p>'+actions(btn('swap','申请换货','primary'))
+}
+function card(key,fit='M'){
+ switch(key){
+ case 'product':return product(fit)+actions(btn('detail','查看商品详情','primary'))+actions(btn('size','尺码表','text','bag'),btn('policy','活动规则','text','coupon'))
+ case 'food':return goods()+facts('商品价格','¥168')+actions(btn('track','查看物流','soft'))
+ case 'track':return row('<div><strong>预计今天送达</strong><br>14:00 – 18:00</div>',icon('truck',40),'delivery')+goods(false,53,'<small>顺丰速运 SF•••• 5861</small>')+timeline()+btn('route','查看完整物流','soft full')
+ case 'swap':return s.ticket?progress():row('<h3>确认换货申请</h3>','<span class="tag">待确认</span>')+goods(true,58)+row('<div><small>原尺码</small><strong style="color:var(--ink)">S 码</strong></div>',icon('arrow',24)+'<div>换为<strong>'+s.size+' 码</strong></div>','sizes')+facts('换货原因',s.reason)+facts('换货数量','1 件')+'<div class="note">'+icon('shield',15)+' 人工审核通过后，再寄回原商品。</div>'+actions(btn('edit','修改信息','btn'),btn('submit','确认提交申请','primary'))
+ case 'progress':return progress()
+ case 'coupon':return coupon()+actions(btn('policy','活动规则','btn'),btn('detail','查看商品','soft'))
+ case 'size':return sizeTable
+ case 'orders':return order(false)+order(true)
+ default:return ''
+ }
+}
+function renderMessage(m){
+ if(m.who==='me')return '<div class="mine">'+esc(m.text)+'</div>'
+ if(m.who==='system')return '<div class="notice">'+esc(m.text)+'</div>'
+ const ai=m.who==='bot'
+ return '<div class="reply">'+(ai?'<div class="avatar">'+art('bot',34)+'</div>':'<div class="initial">林</div>')+'<div><div class="by">'+(ai?'小禾 · 智能客服':'小林 · 人工客服')+'</div><div class="bubble">'+esc(m.text)+'</div>'+(m.card?'<div class="card">'+card(m.card,m.fit)+'</div>':'')+(m.next?.length&&thread().mode==='ai'?'<div class="suggest">'+m.next.map(t=>btn('suggest',t,'pill')).join('')+'</div>':'')+'</div></div>'
+}
+function render(scroll=true){
+ const t=thread(),compact=mobile||narrow.matches,waiting=t.mode==='queue',human=t.mode==='human',empty=!t.messages.length
+ document.body.className=compact?'compact':'wide'
+ $('#chat').classList.toggle('welcome',empty)
+ $('#tools').innerHTML=btn('wide','电脑端','mode '+(!compact?'selected':''))+btn('mobile','手机端','mode '+(compact?'selected':''))+btn('guide','体验场景')+btn('reset','重置','', 'clock')
+ $('#left').innerHTML=btn('new','发起咨询','primary','plus')+historyList()+'<div class="account"><div class="initial">林</div><div class="grow"><b>林同学</b><br><small>演示账号</small></div>'+btn('history','历史','text','clock')+'</div>'
+ $('#right').innerHTML=row('<h2>最近订单</h2>',btn('orders','查看全部'+icon('next',14),'text'))+order(false)+order(true)+'<h2 style="margin:21px 0 8px">自助服务</h2>'+link('coupons','我的优惠券','coupon')+link('progress','售后进度','swap')+link('product','商品咨询','bag')+link('track','物流查询','truck')
+ const title=waiting?'等待人工接入':human?'人工客服 · 小林':'小禾宠物客服'
+ $('header').innerHTML=(compact?'<button class="icon" data-a="'+(empty?'history':'new')+'" aria-label="'+(empty?'历史会话':'回到首页')+'">'+icon(empty?'clock':'back',23)+'</button><h2>'+title+'</h2>':'<div class="who"><button class="mobile history-toggle icon" data-a="history" aria-label="历史会话">'+icon('clock')+'</button>'+(human?'<div class="initial">林</div>':'<div class="avatar">'+art('bot',42)+'</div>')+'<div><h2>'+title+'</h2><div class="online">'+(waiting?'排队中':'在线')+'</div></div></div>')+(waiting?btn('cancel','取消排队','outline'):human?btn('end','结束会话','outline'):btn('human','转人工','outline','head'))
+ const pos=feed.scrollTop
+ feed.innerHTML=empty?home():'<div class="time">'+t.time+'</div>'+t.messages.map(renderMessage).join('')
+ if(waiting)feed.innerHTML+='<div class="card queue"><div class="tile">'+icon('head',30)+'</div><h2>正在为你接入人工客服</h2><b class="accent">前面还有 2 人</b><p>你可以继续留言，客服接入后会看到之前的对话和订单。</p>'+actions(btn('cancel','取消排队','btn'),btn('join','模拟客服接入','primary'))+'</div>'
+ $('.quick').innerHTML=buttons(empty?extra:[service[0],['progress','售后进度','swap'],extra[2]])
+ input.placeholder=waiting?'给人工客服留言…':human?'回复小林…':'输入你想问的问题…'
+ input.value=t.draft
+ feed.scrollTop=scroll?(empty||t.messages.length===2?0:feed.scrollHeight):pos
+}
+function ask(key,text){
+  dispatch('ask',{key,text})
+  render()
+}
+function selectField(name,options,value){
+ return '<label>'+name+'<select>'+options.map(o=>'<option'+(o===value?' selected':'')+'>'+o+'</option>').join('')+'</select></label>'
+}
+function guide(){
+ show('体验场景','<p>试试能否在对话中查订单、办换货，再把问题交给人工客服。每个场景会新开一段会话，领券和换货场景会重置对应的演示数据。</p>'+
+ link('demo-home','咨询首页 · 选择常用服务','chat')+link('demo-track','查猫粮物流 · 查看完整轨迹','truck')+link('demo-product','选胸背带尺码 · 领取优惠券','coupon')+link('demo-swap','换货 · 修改尺码并提交','swap')+link('demo-station','转人工 · 留言并模拟接入','head')+
+ '<div class="note">演示数据仅在本页有效，刷新或重置后还原。</div>')
+}
+function handle(k,b){
+ if(k==='save'){
+  const [size,reason]=$('#detail').querySelectorAll('select')
+  dispatch('save',{size:size.value.split(' ')[0],reason:reason.value})
+ }
+ if(dialog.open)dialog.close()
+ if(k==='close')return
+ if(k.startsWith('thread')){dispatch('switch',{index:Number(k.slice(6))});render();return}
+ if(k.startsWith('demo-')){
+  const key=k.slice(5)
+  dispatch('new',{time:now()})
+  if(key==='home'){render();return}
+  if(key==='swap'){s.ticket=null;s.size='M'}
+  if(key==='product')s.claimed=false
+  dispatch('ask',{key})
+  if(key==='station')dispatch('ask',{key:'human'})
+  render();return
+ }
+ if(k.startsWith('faq'))return ask(k.slice(3),b.textContent)
+ switch(k){
+ case 'guide':return guide()
+ case 'mobile':case 'wide':mobile=k==='mobile';render();return
+ case 'reset':s=Demo.initial();if(mobile||narrow.matches)dispatch('new',{time:now()});render();toast('已重置演示数据');return
+ case 'new':dispatch('new',{time:now()});render();return
+ case 'history':return show('历史会话',btn('new','发起咨询','primary full','plus')+historyList())
+ case 'shuffle':s.batch=1-s.batch;render(false);return
+ case 'more':return show('更多服务',[...service,...extra.slice(0,2),['progress','售后进度','clock'],['history','历史会话','chat']].map(([a,t,i])=>link(a,t,i)).join(''))
+ case 'emoji':return show('选择表情','<div style="display:flex;flex-wrap:wrap;font-size:25px;gap:12px">'+['😊','👍','🙏','😃','👏','😅','😢','🤔','❤️','👌','🎉','🌱'].map(e=>btn('insert',e,'icon')).join('')+'</div>')
+ case 'insert':input.setRangeText(b.textContent,input.selectionStart,input.selectionEnd,'end');thread().draft=input.value;input.focus();return
+ case 'orders':return show('我的订单',order(false)+order(true))
+ case 'foodOrder':return show('订单详情 · 3892',goods()+facts('实付款','¥168')+facts('状态','运输中')+actions(btn('food','咨询商品','btn'),btn('track','查看物流','primary')))
+ case 'harnessOrder':return show('订单详情 · 7603',goods(true)+facts('实付款','¥109')+facts('状态',s.ticket?'售后中':'已签收')+actions(btn('product','咨询商品','btn'),btn(s.ticket?'progress':'swap',s.ticket?'售后进度':'申请售后','primary')))
+ case 'route':return show('完整物流',goods()+facts('顺丰速运','SF•••• 5861')+'<p class="accent">预计今天 14:00 – 18:00 送达</p>'+timeline(true)+actions(btn('station','可以放驿站吗？','soft'),btn('human','转人工','primary')))
+ case 'size':return show('尺码表',sizeTable)
+ case 'coupons':return show('我的优惠券',coupon()+'<p>适用商品　轻行犬用胸背带</p>'+actions(btn('policy','活动规则','btn'),btn('detail','查看商品','soft')))
+ case 'detail':return show('商品详情',product()+'<p>原价 ¥129，透气网布配可调节胸带，背部带牵引扣。请按狗狗胸围选码，穿好后确认松紧合适。</p>'+actions(btn('size','尺码表','soft'),btn('policy','活动规则','soft')))
+ case 'policy':return show('活动规则',coupon()+'<p>轻行犬用胸背带单笔订单满 100 元可减 20 元，每人限领一张，领取后 7 天内有效，不与其他店铺券叠加。</p>'+btn('detail','查看适用商品','primary full'))
+ case 'claim':dispatch('claim');render(false);toast('已领取，可在「我的优惠券」查看');return
+ case 'edit':return show('修改换货信息',goods(true)+selectField('换为',['M','L','XL'].map(n=>n+' 码'),s.size+' 码')+selectField('换货原因',['尺码偏小','选错规格','需要更大活动空间'],s.reason)+actions(btn('close','取消','btn'),btn('save','保存修改','primary')))
+ case 'save':render(false);toast('已修改，请核对后提交');return
+ case 'progress':return show('售后进度',progress())
+ case 'submit':case 'cancel':case 'end':case 'join':dispatch(k);render();return
+ case 'suggest':ask(null,b.textContent);return
+ case 'swap':if(s.ticket)return show('售后进度',progress());break
+ }
+ ask(k)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]')
+ if(b)handle(b.dataset.a,b)
+ if(e.target===dialog){
+  const r=dialog.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+ }
+})
+$('.entry').addEventListener('submit',e=>{
+ e.preventDefault()
+ const text=input.value.trim()
+ if(!text){input.focus();toast('请输入消息');return}
+ thread().draft=''
+ ask(null,text)
+ input.focus()
+})
+input.addEventListener('input',()=>thread().draft=input.value)
+$('.send').innerHTML=icon('up',23)
+$('[data-a="more"]').innerHTML=icon('plus',23)
+$('[data-a="emoji"]').innerHTML=icon('smile',22)
+narrow.addEventListener('change',()=>render())
+render()
+</script>
+</body></html>

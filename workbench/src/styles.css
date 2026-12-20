@@ -1,0 +1,108 @@
+*{box-sizing:border-box}
+:root{
+ --p:#006F96;
+ --ink:#1d2735;
+ --sub:#6b7480;
+ --line:#edf0f3;
+ --edge:#e4e9ee;
+ --m:#e8f3f6;
+ --bg:#f7f9fa;
+ --canvas:#f1f4f6;
+ --danger:#b4491c;
+}
+html,body,#root{height:100%}
+body{margin:0;font:14px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--canvas)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0;transition:background .15s,transform .1s}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.6;cursor:default}
+h1,h2,h3,p{margin:0}
+.wb-muted{color:var(--sub);font-size:12px}
+.wb-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wb-full{width:100%}
+.wb-primary{background:var(--p);color:#fff;border-radius:10px;padding:9px 15px;font-weight:600;font-size:13px}
+.wb-primary:hover{background:#005a7a}
+.wb-outline{background:#fff;border:1px solid var(--edge);border-radius:10px;padding:8px 14px;font-weight:600;font-size:13px;color:var(--p)}
+.wb-outline:hover{background:var(--m)}
+.wb-sm{padding:6px 12px;font-size:12px;border-radius:8px}
+.wb-text-btn{color:var(--p);font-size:13px;padding:4px 6px;border-radius:6px}
+.wb-text-btn:hover{background:var(--m)}
+
+/* 登录 */
+.wb-login-page{min-height:100%;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 20% 0,#e6f2f5,transparent 60%),var(--canvas)}
+.wb-login-card{width:min(100%,380px);background:#fff;border-radius:20px;padding:30px 26px;box-shadow:0 18px 52px -28px #20243442}
+.wb-logo{font-size:22px;font-weight:700;color:var(--p);text-align:center}
+.wb-sub{text-align:center;color:var(--sub);font-size:13px;margin:6px 0 20px}
+.wb-login-card form{display:grid;gap:12px}
+.wb-login-card label{font-size:13px;color:var(--sub);font-weight:600}
+.wb-login-card input{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:11px 12px;font-size:15px;outline:none}
+.wb-login-card input:focus{border-color:var(--p);box-shadow:0 0 0 3px var(--m)}
+.wb-error{background:#fff2e6;color:var(--danger);border-radius:8px;padding:8px 11px;font-size:13px}
+.wb-hint{margin-top:16px;font-size:12px;color:var(--sub);text-align:center;line-height:1.8}
+
+/* 主框架 */
+.wb-app{height:100%;display:grid;grid-template-rows:56px minmax(0,1fr)}
+.wb-header{display:flex;justify-content:space-between;align-items:center;padding:0 20px;background:#fff;border-bottom:1px solid var(--line)}
+.wb-brand{font-size:17px;font-weight:700;color:var(--p)}
+.wb-brand span{font-weight:500;font-size:13px;color:var(--sub);margin-left:8px;padding-left:10px;border-left:1px solid var(--edge)}
+.wb-header-right{display:flex;align-items:center;gap:18px}
+.wb-status-group{display:flex;gap:4px;background:var(--bg);padding:3px;border-radius:10px}
+.wb-status-btn{padding:5px 12px;border-radius:8px;font-size:12px;color:var(--sub)}
+.wb-status-btn.active{background:#fff;font-weight:600;box-shadow:0 1px 4px #20243418;color:var(--ink)}
+.wb-status-btn.active.online{color:#0f9d6e}
+.wb-status-btn.active.busy{color:#b4790a}
+.wb-status-btn.active.offline{color:var(--sub)}
+.wb-agent{display:flex;align-items:center;gap:10px}
+.wb-agent-name{font-weight:600}
+.wb-body{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;min-height:0}
+.wb-left{border-right:1px solid var(--line);background:#fff;overflow:auto;padding:16px 14px;display:flex;flex-direction:column;gap:20px}
+.wb-section-title{font-weight:700;font-size:13px;color:var(--sub);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.wb-count{background:var(--m);color:var(--p);border-radius:10px;padding:0 7px;font-size:12px}
+.wb-empty{color:var(--sub);font-size:12px;padding:10px 4px}
+.wb-queue-card{border:1px solid var(--edge);border-radius:12px;padding:11px 12px;margin-bottom:10px;background:#fff}
+.wb-queue-title{font-size:13px;margin-top:4px}
+.wb-queue-preview{font-size:12px;color:var(--sub);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-queue-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+.wb-session-item{display:block;width:100%;text-align:left;border:1px solid transparent;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--bg)}
+.wb-session-item:hover{background:var(--m)}
+.wb-session-item.active{background:var(--m);border-color:#bfe0e9}
+.wb-session-preview{font-size:12px;color:var(--sub);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 聊天区 */
+.wb-chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg);min-width:0;min-height:0}
+.wb-placeholder{grid-row:1/-1;display:grid;place-content:center;text-align:center;gap:10px;padding:30px}
+.wb-chat-head{display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px}
+.wb-chat-head h2{font-size:16px}
+.wb-chat-sub{font-size:12px;color:#0f9d6e;margin-top:3px}
+.wb-feed{overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.wb-msg-row{display:flex;gap:9px;align-items:flex-start;max-width:72%}
+.wb-msg-row.left{align-self:flex-start}
+.wb-msg-row.right{align-self:flex-end;flex-direction:row-reverse}
+.wb-avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
+.wb-avatar.customer{background:#ffedc3;color:#775017}
+.wb-avatar.ai{background:var(--m);color:var(--p)}
+.wb-msg-meta{font-size:11px;color:var(--sub);margin-bottom:4px}
+.wb-msg-meta.right{text-align:right}
+.wb-bubble{padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
+.wb-bubble.left.ai{background:#fff}
+.wb-bubble.right{background:var(--p);color:#fff;border:none;border-top-right-radius:4px;border-top-left-radius:14px}
+.wb-notice{align-self:center;background:var(--m);color:#245066;border-radius:14px;padding:3px 12px;font-size:12px}
+.wb-card-summary{align-self:flex-start;margin-top:6px;background:#fff;border:1px dashed #bfe0e9;color:var(--p);border-radius:10px;padding:7px 11px;font-size:12px}
+.wb-composer{background:#fff;border-top:1px solid var(--line);padding:10px 16px 14px}
+.wb-quick{display:flex;gap:6px;overflow:auto;padding-bottom:8px;scrollbar-width:none}
+.wb-quick-chip{flex:none;background:var(--bg);border:1px solid var(--edge);border-radius:16px;padding:5px 11px;font-size:12px;color:var(--sub)}
+.wb-quick-chip:hover{background:var(--m);color:var(--p)}
+.wb-entry{display:flex;gap:8px}
+.wb-entry input{flex:1;min-width:0;border:1px solid var(--edge);border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
+.wb-entry input:focus{border-color:var(--p);box-shadow:0 0 0 3px var(--m)}
+
+/* 右侧上下文 */
+.wb-right{border-left:1px solid var(--line);background:#fff;padding:16px 16px;overflow:auto}
+.wb-right h3{font-size:14px;margin-bottom:12px}
+.wb-context-block{margin-bottom:16px}
+.wb-context-label{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.wb-summary{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7}
+.wb-context-card{border:1px solid var(--edge);border-radius:10px;padding:9px 11px;margin-top:8px;font-size:12px;display:grid;gap:3px}
+.wb-tag{background:var(--m);color:var(--p);border-radius:10px;padding:1px 8px;font-size:11px}
+.wb-toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:22px;padding:9px 18px;font-size:13px;z-index:50}
+@media(max-width:1100px){.wb-body{grid-template-columns:260px minmax(0,1fr)}.wb-right{display:none}}

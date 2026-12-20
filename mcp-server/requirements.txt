@@ -1,0 +1,4 @@
+mcp>=1.9,<2
+asyncpg>=0.30
+openai>=1.60
+pydantic>=2.9

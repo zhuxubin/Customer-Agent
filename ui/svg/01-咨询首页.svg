@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <title>小禾宠物店 · 咨询首页</title>
+  <defs>
+    <linearGradient id="sky" x1="0%" x2="10%" y1="0%" y2="100%">
+      <stop stop-color="#D4E7ED" />
+      <stop offset="1" stop-color="#F4F7F8" />
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" x2="10%" y1="0%" y2="100%">
+      <stop stop-color="#59A1BB" />
+      <stop offset="1" stop-color="#006F96" />
+    </linearGradient>
+    <linearGradient id="head" x1="0%" x2="10%" y1="0%" y2="100%">
+      <stop stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#C4DEE7" />
+    </linearGradient>
+    <linearGradient id="eye" x1="0%" x2="10%" y1="0%" y2="100%">
+      <stop stop-color="#0C3A52" />
+      <stop offset="1" stop-color="#151B3A" />
+    </linearGradient>
+    <linearGradient id="sun" x1="0%" x2="10%" y1="0%" y2="100%">
+      <stop stop-color="#FFE79A" />
+      <stop offset="1" stop-color="#F4AE23" />
+    </linearGradient>
+    <linearGradient id="canvas" x1="0%" x2="10%" y1="0%" y2="100%">
+      <stop stop-color="#E8F0F3" />
+      <stop offset="1" stop-color="#DDEAF0" />
+    </linearGradient>
+    <linearGradient id="sea" x1="0%" x2="10%" y1="0%" y2="100%">
+      <stop stop-color="#006F96" />
+      <stop offset="1" stop-color="#006F96" />
+    </linearGradient>
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+    <g>
+      <rect x="0" y="6" width="390" height="844" rx="32" fill="#CDDEE6" stroke="none" stroke-width="1" />
+      <rect x="-0.7" y="-0.7" width="391.4" height="845.4" rx="33" fill="#FFFFFF" stroke="none" stroke-width="1" />
+      <rect x="0" y="0" width="390" height="844" rx="32" fill="#F4F7F8" stroke="none" stroke-width="1" />
+      <clipPath id="cp0">
+        <rect x="0" y="0" width="390" height="844" rx="32" fill="#FFFFFF" stroke="none" stroke-width="1" />
+      </clipPath>
+      <g clip-path="url(#cp0)">
+        <rect x="0" y="0" width="390" height="329" rx="0" fill="url(#sky)" stroke="none" stroke-width="1" />
+        <text x="26" y="27" font-size="15" fill="#152A3A" font-weight="700" text-anchor="start">9:41</text>
+        <rect x="288" y="23" width="3.2" height="4" rx="1" fill="#152A3A" stroke="none" stroke-width="1" />
+        <rect x="292.6" y="20" width="3.2" height="7" rx="1" fill="#152A3A" stroke="none" stroke-width="1" />
+        <rect x="297.2" y="17" width="3.2" height="10" rx="1" fill="#152A3A" stroke="none" stroke-width="1" />
+        <rect x="301.8" y="14" width="3.2" height="13" rx="1" fill="#152A3A" stroke="none" stroke-width="1" />
+        <path d="M312 18q7-7 15 0m-12 3q4-4 9 0m-6 3q1-1 3 0" fill="none" stroke="#152A3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="335" y="15" width="24" height="12" rx="3" fill="none" stroke="#152A3A" stroke-width="1" />
+        <rect x="337" y="17" width="19" height="8" rx="2" fill="#152A3A" stroke="none" stroke-width="1" />
+        <rect x="361" y="19" width="2" height="4" rx="1" fill="#152A3A" stroke="none" stroke-width="1" />
+        <g transform="translate(12 53) scale(1)">
+          <path d="M15 5l-7 7 7 7" fill="none" stroke="#152A3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <text x="195" y="71" font-size="17" fill="#152A3A" font-weight="650" text-anchor="middle">小禾宠物客服</text>
+        <rect x="287" y="48" width="86" height="33" rx="17" fill="#FFFFFF" stroke="#D5E4EB" stroke-width="1" />
+        <g transform="translate(299 55) scale(0.7083333333333334)">
+          <path d="M3 14v-2a9 9 0 0 1 18 0v6a3 3 0 0 1-3 3h-5M6 11H4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1ZM20 11h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2" fill="none" stroke="#006F96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <text x="321" y="69" font-size="13" fill="#006F96" font-weight="600" text-anchor="start">转人工</text>
+        <text x="24" y="143" font-size="25" fill="#152A3A" font-weight="700" text-anchor="start">你好，我是小禾</text>
+        <text x="25" y="174" font-size="15" fill="#405865" font-weight="400" text-anchor="start">想给毛孩子挑点什么？</text>
+        <circle cx="306" cy="143" r="53" fill="#C4DEE7" />
+        <circle cx="351" cy="111" r="12" fill="#FFE394" />
+        <g transform="translate(238 116) scale(0.875)">
+          <path d="M12 2Q13 11 22 12 13 13 12 22 11 13 2 12 11 11 12 2Z" fill="none" stroke="#006F96" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g transform="translate(352 161) scale(0.5)">
+          <path d="M12 2Q13 11 22 12 13 13 12 22 11 13 2 12 11 11 12 2Z" fill="none" stroke="#006F96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g transform="translate(253 90) scale(0.93)">
+          <path d="M58 34Q58 23 52 13" fill="none" stroke="#006F96" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M55 23Q34 26 32 8 52 5 55 23" fill="url(#leaf)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M57 23Q56 0 83 3 80 25 57 23" fill="url(#leaf)" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M14 68C7 6 111 9 104 69" fill="none" stroke="#075A7C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="4" y="50" width="18" height="31" rx="9" fill="url(#sun)" stroke="none" stroke-width="1" />
+          <rect x="96" y="50" width="18" height="31" rx="9" fill="url(#sun)" stroke="none" stroke-width="1" />
+          <rect x="13" y="28" width="92" height="68" rx="32" fill="url(#head)" stroke="#FFFFFF" stroke-width="1.5" />
+          <rect x="22" y="40" width="74" height="43" rx="22" fill="url(#eye)" stroke="none" stroke-width="1" />
+          <path d="M36 60Q40 50 45 60M71 60Q75 50 80 60" fill="none" stroke="#E6F1F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M52 66Q58 74 65 66" fill="none" stroke="#E6F1F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="31" y="65" width="10" height="4" rx="2" fill="#FFA086" stroke="none" stroke-width="1" />
+          <rect x="77" y="65" width="10" height="4" rx="2" fill="#FFA086" stroke="none" stroke-width="1" />
+          <path d="M104 75Q105 89 83 88" fill="none" stroke="#006F96" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="74" y="85" width="12" height="6" rx="3" fill="#006F96" stroke="none" stroke-width="1" />
+        </g>
+        <rect x="16" y="214" width="358" height="105" rx="19" fill="#E8EFF2" stroke="none" stroke-width="1" />
+        <rect x="16" y="211" width="358" height="105" rx="19" fill="#FFFFFF" stroke="#E2EBED" stroke-width="1" />
+        <g transform="translate(66 227) scale(1)">
+          <rect x="-23" y="0" width="46" height="46" rx="16" fill="#E6F1F5" stroke="none" stroke-width="1" />
+          <g transform="translate(-12 11) scale(1)">
+            <path d="M12 2 2.5 7v10L12 22l9.5-5V7L12 2Zm0 10v10M3 7l9 5 9-5M7 4.7l9.6 4.8v4" fill="none" stroke="#006F96" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="0" y="69" font-size="13" fill="#152A3A" font-weight="550" text-anchor="middle">我的订单</text>
+        </g>
+        <g transform="translate(152 227) scale(1)">
+          <rect x="-23" y="0" width="46" height="46" rx="16" fill="#E9F1FF" stroke="none" stroke-width="1" />
+          <g transform="translate(-12 11) scale(1)">
+            <path d="M2 17V5h12v12H8m-6 0h2m10-9h4l4 5v4h-2m-4 0h-2m2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0m-12 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M18 9v4h4" fill="none" stroke="#356CC9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="0" y="69" font-size="13" fill="#152A3A" font-weight="550" text-anchor="middle">查物流</text>
+        </g>
+        <g transform="translate(238 227) scale(1)">
+          <rect x="-23" y="0" width="46" height="46" rx="16" fill="#FFF1D5" stroke="none" stroke-width="1" />
+          <g transform="translate(-12 11) scale(1)">
+            <path d="M4 8h16l-5-5m5 13H4l5 5" fill="none" stroke="#A56208" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="0" y="69" font-size="13" fill="#152A3A" font-weight="550" text-anchor="middle">退换售后</text>
+        </g>
+        <g transform="translate(324 227) scale(1)">
+          <rect x="-23" y="0" width="46" height="46" rx="16" fill="#FFECE5" stroke="none" stroke-width="1" />
+          <g transform="translate(-12 11) scale(1)">
+            <path d="M3 5h18v5a2 2 0 1 0 0 4v5H3v-5a2 2 0 1 0 0-4V5Zm12 0v2m0 4v2m0 4v2" fill="none" stroke="#C5512A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="0" y="69" font-size="13" fill="#152A3A" font-weight="550" text-anchor="middle">优惠活动</text>
+        </g>
+        <rect x="16" y="334" width="358" height="141" rx="19" fill="#E8EFF2" stroke="none" stroke-width="1" />
+        <rect x="16" y="331" width="358" height="141" rx="19" fill="#FFFFFF" stroke="#E2EBED" stroke-width="1" />
+        <text x="33" y="359" font-size="16" fill="#152A3A" font-weight="650" text-anchor="start">最近订单</text>
+        <text x="352" y="358" font-size="12" fill="#405865" font-weight="400" text-anchor="end">全部订单</text>
+        <g transform="translate(352 347) scale(0.5833333333333334)">
+          <path d="M9 5l7 7-7 7" fill="none" stroke="#405865" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g transform="translate(32 374) scale(0.78)">
+          <rect width="100" height="100" rx="16" fill="#FFF2D9" />
+          <ellipse cx="51" cy="89" rx="34" ry="5" fill="#ECDAB6" />
+          <path d="M21 10 Q51 7 79 10L77 22 82 82 77 89H23L18 82 23 22Z" fill="#F9AD48" stroke="#B86629" stroke-width="1.2" />
+          <path d="M72 12L78 10 76 22 81 82 76 88 71 81Z" fill="#D67D2F" />
+          <path d="M22 13H77M23 18H76" stroke="#FFF2CD" stroke-width="2" />
+          <path d="M23 23L74 23 77 67Q48 82 21 65Z" fill="#FFFAED" />
+          <rect x="33" y="26" width="32" height="6" rx="3" fill="#185979" />
+          <path d="M29 53L30 36Q31 33 35 36L44 42Q50 40 55 42L65 35Q69 34 69 38L68 55Q73 72 50 74 25 73 29 53Z" fill="#F6A34D" stroke="#8E4827" stroke-width="1.4" />
+          <path d="M33 40L40 44 33 48M66 40L59 44 65 48" fill="#EF8671" />
+          <path d="M46 43L47 47M52 43L51 47M31 54L36 56M67 54L62 56" stroke="#B65A25" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M30 61Q40 61 49 53 57 61 68 61 67 73 49 73 32 73 30 61" fill="#FFF9E6" />
+          <g fill="#402D27">
+            <circle cx="40" cy="54" r="2.4" />
+            <circle cx="58" cy="54" r="2.4" />
+            <path d="M46 58H52L49 61Z" />
+          </g>
+          <path d="M44 62Q46 65 49 61 52 65 54 62M36 59L25 57M36 62L25 64M62 59L73 56M62 62L73 64" stroke="#4C3026" stroke-width="1.3" fill="none" stroke-linecap="round" />
+          <path d="M21 74Q47 81 76 74L77 87 23 87Z" fill="#135977" />
+          <path d="M38 82Q44 75 54 82L60 78V86L54 82Q45 89 38 82" fill="#FFF5C8" />
+        </g>
+        <text x="124" y="394" font-size="15" fill="#152A3A" font-weight="600" text-anchor="start">鲜鸡全价成猫粮</text>
+        <text x="356" y="393" font-size="13" fill="#006F96" font-weight="550" text-anchor="end">运输中</text>
+        <text x="124" y="415" font-size="12" fill="#566B79" font-weight="400" text-anchor="start">鸡肉味  /  2 kg   × 1</text>
+        <rect x="124" y="426" width="91" height="30" rx="15" fill="#F4F7F8" stroke="none" stroke-width="1" />
+        <text x="169.5" y="445.68" font-size="13" fill="#405865" font-weight="600" text-anchor="middle">咨询订单</text>
+        <rect x="221" y="426" width="91" height="30" rx="15" fill="#E6F1F5" stroke="none" stroke-width="1" />
+        <text x="266.5" y="445.68" font-size="13" fill="#006F96" font-weight="600" text-anchor="middle">查看物流</text>
+        <rect x="16" y="490" width="358" height="197" rx="19" fill="#E8EFF2" stroke="none" stroke-width="1" />
+        <rect x="16" y="487" width="358" height="197" rx="19" fill="#FFFFFF" stroke="#E2EBED" stroke-width="1" />
+        <text x="33" y="518" font-size="16" fill="#152A3A" font-weight="650" text-anchor="start">大家都在问</text>
+        <g transform="translate(292 504) scale(0.6666666666666666)">
+          <path d="M4 8h16l-5-5m5 13H4l5 5" fill="none" stroke="#566B79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <text x="315" y="517" font-size="12" fill="#566B79" font-weight="400" text-anchor="start">换一批</text>
+        <g transform="translate(33 532) scale(1)">
+          <text x="0" y="29" font-size="14" fill="#152A3A" font-weight="400" text-anchor="start">宠物用品有哪些满减活动？</text>
+          <g transform="translate(305 16) scale(0.6666666666666666)">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="#566B79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </g>
+        <g transform="translate(33 579) scale(1)">
+          <rect x="0" y="0" width="322" height="1" rx="0" fill="#E2EBED" stroke="none" stroke-width="1" />
+          <text x="0" y="29" font-size="14" fill="#152A3A" font-weight="400" text-anchor="start">胸背带尺码怎么选？</text>
+          <g transform="translate(305 16) scale(0.6666666666666666)">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="#566B79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </g>
+        <g transform="translate(33 626) scale(1)">
+          <rect x="0" y="0" width="322" height="1" rx="0" fill="#E2EBED" stroke="none" stroke-width="1" />
+          <text x="0" y="29" font-size="14" fill="#152A3A" font-weight="400" text-anchor="start">胸背带偏小，怎么换货？</text>
+          <g transform="translate(305 16) scale(0.6666666666666666)">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="#566B79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </g>
+        <g transform="translate(15 710) scale(1)">
+          <rect x="0" y="0" width="115" height="35" rx="18" fill="#FFFFFF" stroke="#D5E4EB" stroke-width="1" />
+          <g transform="translate(17 9) scale(0.7083333333333334)">
+            <path d="M4 7h16l1 14H3L4 7ZM9 10V6a3 3 0 1 1 6 0v4" fill="none" stroke="#006F96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="41" y="23" font-size="13" fill="#405865" font-weight="500" text-anchor="start">商品咨询</text>
+        </g>
+        <g transform="translate(135 710) scale(1)">
+          <rect x="0" y="0" width="115" height="35" rx="18" fill="#FFFFFF" stroke="#D5E4EB" stroke-width="1" />
+          <g transform="translate(17 9) scale(0.7083333333333334)">
+            <path d="M3 5h18v5a2 2 0 1 0 0 4v5H3v-5a2 2 0 1 0 0-4V5Zm12 0v2m0 4v2m0 4v2" fill="none" stroke="#006F96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="41" y="23" font-size="13" fill="#405865" font-weight="500" text-anchor="start">我的优惠</text>
+        </g>
+        <g transform="translate(255 710) scale(1)">
+          <rect x="0" y="0" width="115" height="35" rx="18" fill="#FFFFFF" stroke="#D5E4EB" stroke-width="1" />
+          <g transform="translate(17 9) scale(0.7083333333333334)">
+            <path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-8 5M3 3v5h5m4-1v5l3 2" fill="none" stroke="#006F96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="41" y="23" font-size="13" fill="#405865" font-weight="500" text-anchor="start">历史会话</text>
+        </g>
+        <g transform="translate(15 757) scale(1)">
+          <rect x="0" y="0" width="360" height="53" rx="26" fill="#FFFFFF" stroke="#D5E4EB" stroke-width="1" />
+          <g transform="translate(14 15) scale(0.9583333333333334)">
+            <path d="M5 12h14M12 5v14" fill="none" stroke="#405865" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="48" y="32" font-size="15" fill="#697D89" font-weight="400" text-anchor="start">输入你想问的问题…</text>
+          <g transform="translate(278 16) scale(0.9166666666666666)">
+            <path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M8 14q4 5 8 0m-7-5v1m6-1v1" fill="none" stroke="#405865" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <circle cx="333" cy="26.5" r="19" fill="#006F96" />
+          <g transform="translate(322 15) scale(0.9166666666666666)">
+            <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </g>
+        <rect x="132" y="830" width="126" height="5" rx="3" fill="#152A3A" stroke="none" stroke-width="1" />
+      </g>
+    </g>
+  </g>
+</svg>
