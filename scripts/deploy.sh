@@ -32,7 +32,9 @@ if [ ! -f .env ]; then
 fi
 
 env_val() {
-  grep -E "^$1=" .env 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d '[:space:]'
+  local value
+  value="$(grep -E "^$1=" .env 2>/dev/null | tail -n1 | cut -d= -f2- | tr -d '[:space:]' || true)"
+  printf '%s' "$value"
 }
 WEB_PORT="$(env_val WEB_PORT)"; WEB_PORT="${WEB_PORT:-8083}"
 WORKBENCH_PORT="$(env_val WORKBENCH_PORT)"; WORKBENCH_PORT="${WORKBENCH_PORT:-8084}"
