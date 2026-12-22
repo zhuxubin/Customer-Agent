@@ -38,11 +38,16 @@ class Embedder:
     def __init__(self) -> None:
         self.dim = int(os.getenv("EMBEDDING_DIM", "2048"))
         self.model = os.getenv("ARK_EMBEDDING_MODEL", "doubao-embedding-large-text-250515")
-        self.base_url = os.getenv("ARK_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3")
+        self.base_url = os.getenv("ARK_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3").rstrip("/")
         self.api_key = os.getenv("ARK_API_KEY", "").strip()
         self.fake = use_fake_embedding()
         self._client: Any = None
         self._fallback_warned = False
+
+    @property
+    def is_multimodal(self) -> bool:
+        """doubao-embedding-vision 等多模态模型走 /embeddings/multimodal 接口。"""
+        return "vision" in self.model.lower()
 
     def _ark_client(self) -> Any:
         if self._client is None:
@@ -51,10 +56,31 @@ class Embedder:
             self._client = AsyncOpenAI(api_key=self.api_key, base_url=self.base_url)
         return self._client
 
+    async def _embed_multimodal(self, text: str) -> list[float]:
+        import httpx
+
+        payload = {
+            "model": self.model,
+            "input": [{"type": "text", "text": text}],
+            "encoding_format": "float",
+            "dimensions": self.dim,
+        }
+        async with httpx.AsyncClient(timeout=30) as client:
+            resp = await client.post(
+                f"{self.base_url}/embeddings/multimodal",
+                headers={"Authorization": f"Bearer {self.api_key}"},
+                json=payload,
+            )
+            resp.raise_for_status()
+            data = resp.json()
+        return [float(x) for x in data["data"]["embedding"]]
+
     async def embed(self, text: str) -> list[float]:
         if self.fake:
             return _hash_embedding(text, self.dim)
         try:
+            if self.is_multimodal:
+                return await self._embed_multimodal(text)
             resp = await self._ark_client().embeddings.create(model=self.model, input=[text])
             return [float(x) for x in resp.data[0].embedding]
         except Exception as exc:  # 模型未开通/网络异常时回退本地哈希向量，保证 RAG 可用

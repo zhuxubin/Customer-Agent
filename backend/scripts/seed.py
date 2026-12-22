@@ -66,7 +66,33 @@ class SeedEmbedder:
     def __init__(self) -> None:
         self.dim = settings.EMBEDDING_DIM
         self.fake = settings.use_fake_ai
+        self.model = settings.ARK_EMBEDDING_MODEL
+        self.base_url = settings.ARK_BASE_URL.rstrip("/")
         self._client = None
+
+    @property
+    def is_multimodal(self) -> bool:
+        """doubao-embedding-vision 等多模态模型走 /embeddings/multimodal 接口。"""
+        return "vision" in self.model.lower()
+
+    async def _embed_multimodal(self, text_value: str) -> list[float]:
+        import httpx
+
+        payload = {
+            "model": self.model,
+            "input": [{"type": "text", "text": text_value}],
+            "encoding_format": "float",
+            "dimensions": self.dim,
+        }
+        async with httpx.AsyncClient(timeout=30) as client:
+            resp = await client.post(
+                f"{self.base_url}/embeddings/multimodal",
+                headers={"Authorization": f"Bearer {settings.ARK_API_KEY}"},
+                json=payload,
+            )
+            resp.raise_for_status()
+            data = resp.json()
+        return [float(x) for x in data["data"]["embedding"]]
 
     async def embed(self, text_value: str) -> list[float]:
         if self.fake:
@@ -78,14 +104,17 @@ class SeedEmbedder:
                 api_key=settings.ARK_API_KEY, base_url=settings.ARK_BASE_URL
             )
         try:
-            resp = await self._client.embeddings.create(
-                model=settings.ARK_EMBEDDING_MODEL, input=[text_value]
-            )
+            if self.is_multimodal:
+                vector = await self._embed_multimodal(text_value)
+            else:
+                resp = await self._client.embeddings.create(
+                    model=self.model, input=[text_value]
+                )
+                vector = [float(x) for x in resp.data[0].embedding]
         except Exception as exc:  # 模型未开通/网络异常时回退本地哈希向量，保证种子与检索一致
             print(f"[warn] Ark embedding 调用失败，已回退本地哈希向量：{exc}")
             self.fake = True
             return _hash_embedding(text_value, self.dim)
-        vector = [float(x) for x in resp.data[0].embedding]
         if len(vector) != self.dim:
             raise RuntimeError(
                 f"EMBEDDING_DIM={self.dim} 与模型 {settings.ARK_EMBEDDING_MODEL} "

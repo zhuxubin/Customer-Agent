@@ -186,6 +186,7 @@ ARK_API_KEY=                  # 火山方舟密钥；为空时自动退化为内
 ARK_BASE_URL=https://ark.cn-beijing.volces.com/api/v3
 ARK_CHAT_MODEL=doubao-seed-2-1-lite-260915   # 需为方舟账号已开通的模型 ID（或 ep- 接入点 ID）
 ARK_EMBEDDING_MODEL=doubao-embedding-large-text-250515   # 未开通时会自动回退本地哈希向量
+# 多模态向量模型（如 doubao-embedding-vision-251215）会自动改走 /api/v3/embeddings/multimodal 接口
 EMBEDDING_DIM=2048            # 需与 embedding 模型实际维度一致；更改后需重建库并重新 seed
 AI_FAKE=0                     # 置 1 强制使用规则假模型
 ```
